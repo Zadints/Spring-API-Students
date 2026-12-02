@@ -2,7 +2,8 @@ package org.zadints.zadintsapi.dto.project.request.project;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
-import org.zadints.zadintsapi.dto.project.response.CollaboratorsDetailResponse;
+import org.hibernate.validator.constraints.URL;
+import org.zadints.zadintsapi.model.entitie.Collaborator;
 import org.zadints.zadintsapi.model.enums.ProjectStatus;
 import org.zadints.zadintsapi.model.enums.ProjectType;
 
@@ -32,9 +33,11 @@ public record CreateProjectRequest(
         @Size(max = 500)
         String result,
 
-        @NotBlank(message = "El repositorio de github es obligatorio")
-        @NotNull(message = "La imagen es obligatoria")
-        @Size(min = 1, message = "La imagen no puede estar vacía")
+        @URL
+        @NotNull(message = "el repositorio de github es obligatorio")
+        String repository,
+
+        @NotEmpty(message = "La imagen es obligatoria")
         byte[] image,
 
         @NotBlank(message = "El creador es obligatorio")
@@ -52,7 +55,7 @@ public record CreateProjectRequest(
         List<@NotBlank @Size(max = 50) String> stack,
 
         @NotNull(message = "La lista de colaboradores es obligatoria")
-        List<@NotNull @Valid CollaboratorsDetailResponse> collaboratorList
+        List<@NotNull @Valid CollaboratorRequest> collaboratorList
 
 ) {
 }

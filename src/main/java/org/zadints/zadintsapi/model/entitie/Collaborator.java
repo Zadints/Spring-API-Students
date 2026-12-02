@@ -1,7 +1,9 @@
-package org.zadints.zadintsapi.dto.project.response;
+package org.zadints.zadintsapi.model.entitie;
 
-public record CollaboratorsDetailResponse(
-        String collaborator_uuid,
+import java.util.UUID;
+
+public record Collaborator(
+        UUID collaborator_uuid,
         String name,
         String link,
         String description,

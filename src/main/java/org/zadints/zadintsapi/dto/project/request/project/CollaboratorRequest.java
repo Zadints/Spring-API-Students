@@ -6,10 +6,7 @@ import jakarta.validation.constraints.Size;
 import org.hibernate.validator.constraints.URL;
 import org.hibernate.validator.constraints.UUID;
 
-public record CollaboratorsDetailResponse(
-        @NotBlank(message = "El UUID es obligatorio")
-        @UUID(message = "El formato del UUID no es válido")
-        String uuid,
+public record CollaboratorRequest(
 
         @NotBlank
         @Size(max = 100)

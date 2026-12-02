@@ -17,8 +17,13 @@ public class DataSourceConfig {
         HikariDataSource ds = new HikariDataSource();
 
         ds.setJdbcUrl(url);
-        ds.setDriverClassName("org.sqlite.JDBC");
-        ds.setConnectionInitSql("PRAGMA foreign_keys=ON");
+        ds.setConnectionInitSql(
+                "PRAGMA foreign_keys = ON; " +
+                "PRAGMA journal_mode = WAL; " +
+                "PRAGMA synchronous = NORMAL; " +
+                "PRAGMA busy_timeout = 5000;"
+        );
+        ds.setMaximumPoolSize(10);
 
         return ds;
     }

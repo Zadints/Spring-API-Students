@@ -1,4 +1,4 @@
-package org.zadints.zadintsapi.model.entitie;
+package org.zadints.zadintsapi.dto.auth;
 
 public record AuthResult(
 

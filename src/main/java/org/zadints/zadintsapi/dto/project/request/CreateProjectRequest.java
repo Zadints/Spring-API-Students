@@ -1,9 +1,8 @@
-package org.zadints.zadintsapi.dto.project.request.project;
+package org.zadints.zadintsapi.dto.project.request;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
-import org.zadints.zadintsapi.model.entitie.Collaborator;
 import org.zadints.zadintsapi.model.enums.ProjectStatus;
 import org.zadints.zadintsapi.model.enums.ProjectType;
 

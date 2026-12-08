@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.zadints.zadintsapi.dto.auth.AuthResult;
 import org.zadints.zadintsapi.dto.auth.LoginRequest;
 import org.zadints.zadintsapi.dto.auth.LoginResponse;
-import org.zadints.zadintsapi.service.AuthService;
 
 @RestController
 @RequestMapping("/auth")

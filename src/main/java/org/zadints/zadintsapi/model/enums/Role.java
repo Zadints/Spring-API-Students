@@ -1,6 +1,6 @@
 package org.zadints.zadintsapi.model.enums;
 
-public enum Roles {
+public enum Role {
     OWNER,
     ADMIN,
     USER

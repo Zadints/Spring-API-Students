@@ -1,7 +1,7 @@
 package org.zadints.zadintsapi.repository.sqlite;
 
 import org.zadints.zadintsapi.model.entitie.Cliente;
-import org.zadints.zadintsapi.model.enums.Roles;
+import org.zadints.zadintsapi.model.enums.Role;
 import org.zadints.zadintsapi.model.repository.UserRepository;
 
 import javax.sql.DataSource;
@@ -47,7 +47,7 @@ public class SqliteAuthRepository implements UserRepository {
                     rs.getString("password"),
                     rs.getString("phone"),
                     LocalDate.parse(rs.getString("birth_date")),
-                    Roles.valueOf(rs.getString("role"))
+                    Role.valueOf(rs.getString("role"))
             ));
 
         } catch (SQLException e) {

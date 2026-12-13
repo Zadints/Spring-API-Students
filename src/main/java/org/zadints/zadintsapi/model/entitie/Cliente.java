@@ -1,6 +1,6 @@
 package org.zadints.zadintsapi.model.entitie;
 
-import org.zadints.zadintsapi.model.enums.Roles;
+import org.zadints.zadintsapi.model.enums.Role;
 
 import java.time.LocalDate;
 import java.util.UUID;
@@ -13,9 +13,9 @@ public class Cliente {
     private String password;
     private String phone;
     private LocalDate birthDate;
-    private Roles role;
+    private Role role;
 
-    public Cliente(UUID uuid, String username, String mail, String password, String phone, LocalDate birthDate, Roles role) {
+    public Cliente(UUID uuid, String username, String mail, String password, String phone, LocalDate birthDate, Role role) {
         this.uuid = uuid;
         this.username = username;
         this.mail = mail;
@@ -49,7 +49,7 @@ public class Cliente {
         return birthDate;
     }
 
-    public Roles getRole() {
+    public Role getRole() {
         return role;
     }
 }

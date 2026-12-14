@@ -1,4 +1,4 @@
-package org.zadints.zadintsapi.model.repository;
+package org.zadints.zadintsapi.repository;
 
 import org.zadints.zadintsapi.model.entitie.Cliente;
 

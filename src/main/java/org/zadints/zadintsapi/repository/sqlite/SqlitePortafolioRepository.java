@@ -5,9 +5,9 @@ import org.springframework.stereotype.Repository;
 import org.zadints.zadintsapi.model.entitie.Collaborator;
 import org.zadints.zadintsapi.exceptions.SqlDatabaseException;
 import org.zadints.zadintsapi.model.entitie.Project;
-import org.zadints.zadintsapi.model.enums.ProjectStatus;
-import org.zadints.zadintsapi.model.enums.ProjectType;
-import org.zadints.zadintsapi.model.repository.PortafolioRepository;
+import org.zadints.zadintsapi.enums.ProjectStatus;
+import org.zadints.zadintsapi.enums.ProjectType;
+import org.zadints.zadintsapi.repository.PortafolioRepository;
 
 import javax.sql.DataSource;
 import java.sql.*;

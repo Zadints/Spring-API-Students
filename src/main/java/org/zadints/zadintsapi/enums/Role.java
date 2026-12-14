@@ -1,4 +1,4 @@
-package org.zadints.zadintsapi.model.enums;
+package org.zadints.zadintsapi.enums;
 
 public enum Role {
     OWNER,

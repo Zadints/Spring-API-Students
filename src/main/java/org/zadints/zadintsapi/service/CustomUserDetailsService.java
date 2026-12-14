@@ -6,7 +6,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.zadints.zadintsapi.model.entitie.Cliente;
-import org.zadints.zadintsapi.model.repository.UserRepository;
+import org.zadints.zadintsapi.repository.UserRepository;
 
 @Service
 public class CustomUserDetailsService

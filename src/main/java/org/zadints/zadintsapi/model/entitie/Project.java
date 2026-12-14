@@ -1,7 +1,7 @@
 package org.zadints.zadintsapi.model.entitie;
 
-import org.zadints.zadintsapi.model.enums.ProjectStatus;
-import org.zadints.zadintsapi.model.enums.ProjectType;
+import org.zadints.zadintsapi.enums.ProjectStatus;
+import org.zadints.zadintsapi.enums.ProjectType;
 
 import java.time.LocalDate;
 import java.util.List;

@@ -1,8 +1,8 @@
-package org.zadints.zadintsapi.persistance.entity;
+package org.zadints.zadintsapi.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.zadints.zadintsapi.model.enums.Role;
+import org.zadints.zadintsapi.enums.Role;
 @Getter
 @Setter
 @AllArgsConstructor

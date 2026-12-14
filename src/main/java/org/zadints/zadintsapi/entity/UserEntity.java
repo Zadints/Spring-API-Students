@@ -1,12 +1,10 @@
-package org.zadints.zadintsapi.persistance.entity;
+package org.zadints.zadintsapi.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.zadints.zadintsapi.model.enums.Role;
+import org.zadints.zadintsapi.enums.Role;
 
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
 import java.util.UUID;
 
 @Getter
@@ -36,9 +34,13 @@ public class UserEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
+
+    @Column
     private String username;
+
     @Column(unique = true)
     private String email;
+
     private String password;
     private String phone;
 

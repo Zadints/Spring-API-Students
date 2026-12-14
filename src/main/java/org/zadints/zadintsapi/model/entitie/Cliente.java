@@ -1,6 +1,6 @@
 package org.zadints.zadintsapi.model.entitie;
 
-import org.zadints.zadintsapi.model.enums.Role;
+import org.zadints.zadintsapi.enums.Role;
 
 import java.time.LocalDate;
 import java.util.UUID;

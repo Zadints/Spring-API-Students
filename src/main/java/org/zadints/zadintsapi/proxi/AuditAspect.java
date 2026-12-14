@@ -4,7 +4,7 @@ import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
 import org.zadints.zadintsapi.model.entitie.Audit;
-import org.zadints.zadintsapi.model.repository.AuditRepository;
+import org.zadints.zadintsapi.repository.AuditRepository;
 
 @Aspect
 @Component

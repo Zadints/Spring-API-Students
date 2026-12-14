@@ -1,4 +1,4 @@
-package org.zadints.zadintsapi.persistance.entity;
+package org.zadints.zadintsapi.entity;
 
 
 import jakarta.persistence.*;

@@ -7,7 +7,7 @@ import org.zadints.zadintsapi.exceptions.ProjectAnreadyExistException;
 import org.zadints.zadintsapi.model.entitie.Collaborator;
 import org.zadints.zadintsapi.exceptions.ProjectNotFoundException;
 import org.zadints.zadintsapi.model.entitie.Project;
-import org.zadints.zadintsapi.model.repository.PortafolioRepository;
+import org.zadints.zadintsapi.repository.PortafolioRepository;
 
 import java.util.*;
 

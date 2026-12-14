@@ -2,7 +2,7 @@ package org.zadints.zadintsapi.repository.sqlite;
 
 import org.springframework.stereotype.Repository;
 import org.zadints.zadintsapi.model.entitie.Audit;
-import org.zadints.zadintsapi.model.repository.AuditRepository;
+import org.zadints.zadintsapi.repository.AuditRepository;
 
 import javax.sql.DataSource;
 import java.sql.Connection;

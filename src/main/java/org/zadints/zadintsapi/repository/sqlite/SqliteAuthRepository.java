@@ -1,8 +1,8 @@
 package org.zadints.zadintsapi.repository.sqlite;
 
 import org.zadints.zadintsapi.model.entitie.Cliente;
-import org.zadints.zadintsapi.model.enums.Role;
-import org.zadints.zadintsapi.model.repository.UserRepository;
+import org.zadints.zadintsapi.enums.Role;
+import org.zadints.zadintsapi.repository.UserRepository;
 
 import javax.sql.DataSource;
 import java.sql.Connection;

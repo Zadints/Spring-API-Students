@@ -3,8 +3,8 @@ package org.zadints.zadintsapi.dto.project.request;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.URL;
-import org.zadints.zadintsapi.model.enums.ProjectStatus;
-import org.zadints.zadintsapi.model.enums.ProjectType;
+import org.zadints.zadintsapi.enums.ProjectStatus;
+import org.zadints.zadintsapi.enums.ProjectType;
 
 import java.time.LocalDate;
 import java.util.List;

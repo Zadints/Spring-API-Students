@@ -1,7 +1,5 @@
 package org.zadints.zadintsapi.repository;
 
-import org.zadints.zadintsapi.entity.project.CollaboratorEntity;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;

@@ -3,8 +3,11 @@ package org.zadints.zadintsapi.entity.account;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.zadints.zadintsapi.entity.project.ProjectEntity;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -59,4 +62,7 @@ public class UserEntity {
             orphanRemoval = true
     )
     private UserProfileEntity profile;
+
+    @ManyToMany(mappedBy = "collaborators")
+    private List<ProjectEntity> collaboratedProjects = new ArrayList<>();
 }

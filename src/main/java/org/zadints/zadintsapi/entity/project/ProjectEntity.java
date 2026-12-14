@@ -34,13 +34,13 @@ public class ProjectEntity {
     @Column(nullable = false, length = 20)
     private ProjectType type;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String problem;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String solution;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String result;
 
     @Column( name = "link_repository",nullable = false, length = 500)
@@ -65,13 +65,20 @@ public class ProjectEntity {
             name = "project_stack",
             joinColumns = @JoinColumn(name = "project_id")
     )
+    @Builder.Default
     @Column(nullable = false)
     private List<String> technology;
 
-    @OneToMany(
-            mappedBy = "project",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true
+    @Builder.Default
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "project_collaborators",
+            joinColumns = @JoinColumn(name = "project_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id"),
+            uniqueConstraints = @UniqueConstraint(
+                    name = "uk_project_collaborator",
+                    columnNames = {"project_id", "user_id"}
+            )
     )
-    private List<CollaboratorEntity> collaborators = new ArrayList<>();
+    private List<UserEntity> collaborators = new ArrayList<>();
 }

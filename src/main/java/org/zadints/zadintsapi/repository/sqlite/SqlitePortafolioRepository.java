@@ -2,7 +2,6 @@ package org.zadints.zadintsapi.repository.sqlite;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
-import org.zadints.zadintsapi.entity.project.CollaboratorEntity;
 import org.zadints.zadintsapi.exceptions.SqlDatabaseException;
 import org.zadints.zadintsapi.enums.ProjectStatus;
 import org.zadints.zadintsapi.enums.ProjectType;

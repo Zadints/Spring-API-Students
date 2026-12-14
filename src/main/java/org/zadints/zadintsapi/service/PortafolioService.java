@@ -4,7 +4,6 @@ import org.springframework.stereotype.Service;
 import org.zadints.zadintsapi.dto.project.request.CollaboratorRequest;
 import org.zadints.zadintsapi.dto.project.request.CreateProjectRequest;
 import org.zadints.zadintsapi.exceptions.ProjectAnreadyExistException;
-import org.zadints.zadintsapi.entity.project.CollaboratorEntity;
 import org.zadints.zadintsapi.exceptions.ProjectNotFoundException;
 import org.zadints.zadintsapi.repository.PortafolioRepository;
 

@@ -1,9 +1,8 @@
-package org.zadints.zadintsapi.entity;
+package org.zadints.zadintsapi.entity.account;
 
 import jakarta.persistence.*;
 import lombok.*;
 import org.zadints.zadintsapi.enums.ThemeProfile;
-import tools.jackson.databind.annotation.EnumNaming;
 
 import java.time.LocalDate;
 import java.util.UUID;

@@ -2,9 +2,8 @@ package org.zadints.zadintsapi.repository.sqlite;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
-import org.zadints.zadintsapi.model.entitie.Collaborator;
+import org.zadints.zadintsapi.entity.project.CollaboratorEntity;
 import org.zadints.zadintsapi.exceptions.SqlDatabaseException;
-import org.zadints.zadintsapi.model.entitie.Project;
 import org.zadints.zadintsapi.enums.ProjectStatus;
 import org.zadints.zadintsapi.enums.ProjectType;
 import org.zadints.zadintsapi.repository.PortafolioRepository;
@@ -51,20 +50,20 @@ public class SqlitePortafolioRepository implements PortafolioRepository {
     }
 
     @Override
-    public Map<String,List<Collaborator>> getCollaborator(){
+    public Map<String,List<CollaboratorEntity>> getCollaborator(){
         String sql = "SELECT * FROM collaborators";
 
         try (Connection conn = dataSource.getConnection();
              PreparedStatement pstm = conn.prepareStatement(sql)) {
 
             ResultSet result = pstm.executeQuery();
-            Map<String,List<Collaborator>> collaborators = new HashMap<>();
+            Map<String,List<CollaboratorEntity>> collaborators = new HashMap<>();
 
             while (result.next()){
 
                 String uuid = result.getString("collaborator_uuid");
 
-                var colab = new Collaborator(
+                var colab = new CollaboratorEntity(
                         UUID.fromString(uuid),
                         result.getString("name"),
                         result.getString("link"),
@@ -197,9 +196,9 @@ public class SqlitePortafolioRepository implements PortafolioRepository {
                 while (result2.next()){
                     stack.add(result2.getString("stack_name"));
                 }
-                List<Collaborator> col = new ArrayList<>();
+                List<CollaboratorEntity> col = new ArrayList<>();
                 while (result3.next()){
-                    col.add(new Collaborator(
+                    col.add(new CollaboratorEntity(
                             UUID.fromString(result3.getString("collaborator_uuid")),
                             result3.getString("name"),
                             result3.getString("link"),
@@ -250,7 +249,7 @@ public class SqlitePortafolioRepository implements PortafolioRepository {
         }
     }
     @Override
-    public void addCollaborator(Collaborator collaborator){
+    public void addCollaborator(CollaboratorEntity collaborator){
         String sql = """
                 INSERT INTO collaborators (collaborator_uuid, name, link, description, image)
                 VALUES (?,?,?,?,?)

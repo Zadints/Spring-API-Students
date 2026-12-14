@@ -1,19 +1,13 @@
 package org.zadints.zadintsapi.controller;
 
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.zadints.zadintsapi.dto.project.response.ApiResponse;
 import org.zadints.zadintsapi.exceptions.ProjectNotFoundException;
 import org.zadints.zadintsapi.exceptions.SqlDatabaseException;
-import org.zadints.zadintsapi.model.entitie.ExceptionResponse;
 
 import java.sql.SQLException;
 import java.util.ArrayList;

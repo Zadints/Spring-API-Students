@@ -4,9 +4,8 @@ import org.springframework.stereotype.Service;
 import org.zadints.zadintsapi.dto.project.request.CollaboratorRequest;
 import org.zadints.zadintsapi.dto.project.request.CreateProjectRequest;
 import org.zadints.zadintsapi.exceptions.ProjectAnreadyExistException;
-import org.zadints.zadintsapi.model.entitie.Collaborator;
+import org.zadints.zadintsapi.entity.project.CollaboratorEntity;
 import org.zadints.zadintsapi.exceptions.ProjectNotFoundException;
-import org.zadints.zadintsapi.model.entitie.Project;
 import org.zadints.zadintsapi.repository.PortafolioRepository;
 
 import java.util.*;
@@ -27,7 +26,7 @@ public class PortafolioService {
 
         List<Project> projects = sqlitePortafolioRepository.getProjects();
         Map<String, List<String>>  stacks = sqlitePortafolioRepository.getStackProject();
-        Map<String, List<Collaborator>> collaborators = sqlitePortafolioRepository.getCollaborator();
+        Map<String, List<CollaboratorEntity>> collaborators = sqlitePortafolioRepository.getCollaborator();
 
 
         for (Project p : projects){
@@ -94,7 +93,7 @@ public class PortafolioService {
             if (sqlitePortafolioRepository.isExistCollaborator(c.name(), c.link())) continue;
             UUID uuid = UUID.randomUUID();
 
-            sqlitePortafolioRepository.addCollaborator(new Collaborator(
+            sqlitePortafolioRepository.addCollaborator(new CollaboratorEntity(
                     uuid,
                     c.name(),
                     c.link(),

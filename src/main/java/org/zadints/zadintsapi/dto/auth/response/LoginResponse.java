@@ -1,4 +1,4 @@
-package org.zadints.zadintsapi.dto.auth;
+package org.zadints.zadintsapi.dto.auth.response;
 
 public record LoginResponse (
         String username,

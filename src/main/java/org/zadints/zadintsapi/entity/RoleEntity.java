@@ -2,7 +2,10 @@ package org.zadints.zadintsapi.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.zadints.zadintsapi.enums.Role;
+import org.zadints.zadintsapi.enums.Permission;
+
+import java.time.OffsetDateTime;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -12,8 +15,21 @@ import org.zadints.zadintsapi.enums.Role;
 public class RoleEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long role_id;
+    private Long role_id;
+
+    @Column(length = 100, nullable = false)
+    private String name;
+
+    @Column(name = "hex_color",length = 50, nullable = false)
+    private String hexColor;
 
     @Enumerated(EnumType.STRING)
-    private Role role;
+    @Column(length = 60, nullable = false)
+    private Permission permission = Permission.VIEW;
+
+    @Column(name = "create_at", nullable = false)
+    private OffsetDateTime createAt;
+
+    @Column(name = "update_at", nullable = false)
+    private OffsetDateTime updateAt;
 }

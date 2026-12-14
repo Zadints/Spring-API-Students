@@ -1,7 +1,7 @@
 package org.zadints.zadintsapi.repository.sqlite;
 
 import org.zadints.zadintsapi.model.entitie.Cliente;
-import org.zadints.zadintsapi.enums.Role;
+import org.zadints.zadintsapi.enums.Permission;
 import org.zadints.zadintsapi.repository.UserRepository;
 
 import javax.sql.DataSource;
@@ -25,7 +25,7 @@ public class SqliteAuthRepository implements UserRepository {
     public Optional<Cliente> findByEmail(String email) {
         String sql = """
                 
-                SELECT uuid, username, email, password, phone, birth_date, role
+                SELECT uuid, username, email, password, phone, birth_date, permission
                 FROM users
                 WHERE email = ?;
                 
@@ -47,7 +47,7 @@ public class SqliteAuthRepository implements UserRepository {
                     rs.getString("password"),
                     rs.getString("phone"),
                     LocalDate.parse(rs.getString("birth_date")),
-                    Role.valueOf(rs.getString("role"))
+                    Permission.valueOf(rs.getString("permission"))
             ));
 
         } catch (SQLException e) {

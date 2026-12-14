@@ -1,12 +1,13 @@
-package org.zadints.zadintsapi.entity;
+package org.zadints.zadintsapi.entity.account;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.Check;
 import org.hibernate.annotations.CreationTimestamp;
+import org.zadints.zadintsapi.entity.project.ProjectEntity;
 
-import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -31,7 +32,7 @@ public class UserEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
-    @Column(length = 40, nullable = false)
+    @Column(length = 40, nullable = false, unique = true)
     private String username;
 
     @Column(unique = true, nullable = false)
@@ -61,4 +62,7 @@ public class UserEntity {
             orphanRemoval = true
     )
     private UserProfileEntity profile;
+
+    @ManyToMany(mappedBy = "collaborators")
+    private List<ProjectEntity> collaboratedProjects = new ArrayList<>();
 }

@@ -1,8 +1,8 @@
-package org.zadints.zadintsapi.dto.auth;
+package org.zadints.zadintsapi.dto.auth.request;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record LoginRequest(
+public record LoginUserRequest(
         @NotBlank(message = "El usuario es obligatorio")
         String email,
 

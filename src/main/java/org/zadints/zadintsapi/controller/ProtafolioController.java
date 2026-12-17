@@ -11,7 +11,7 @@ import org.zadints.zadintsapi.service.PortafolioService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/portafolio")
+@RequestMapping("/zadints/portafolio")
 //@PreAuthorize("denyAll()")
 public class ProtafolioController {
 

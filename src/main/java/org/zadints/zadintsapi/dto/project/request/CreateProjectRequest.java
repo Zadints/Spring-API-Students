@@ -34,14 +34,15 @@ public record CreateProjectRequest(
 
         @URL
         @NotNull(message = "el repositorio de github es obligatorio")
-        String repository,
+        String linkRepository,
 
         @NotEmpty(message = "La imagen es obligatoria")
-        byte[] image,
+        @URL
+        String linkImage,
 
         @NotBlank(message = "El creador es obligatorio")
         @Size(max = 100)
-        String create_by,
+        String createById,
 
         @NotNull(message = "La fecha de creación es obligatoria")
         @PastOrPresent(message = "La fecha no puede ser futura")
@@ -54,7 +55,7 @@ public record CreateProjectRequest(
         List<@NotBlank @Size(max = 50) String> stack,
 
         @NotNull(message = "La lista de colaboradores es obligatoria")
-        List<@NotNull @Valid CollaboratorRequest> collaboratorList
+        List<@NotNull String> collaboratorListID
 
 ) {
 }

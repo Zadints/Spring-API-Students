@@ -1,6 +1,6 @@
-package org.zadints.zadintsapi.dto.auth.response;
+package org.zadints.zadintsapi.dto.user.response;
 
-public record AuthResult(
+public record AuthDtoResult(
 
         String accessToken,
         String uuid,

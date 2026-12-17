@@ -13,11 +13,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/zadints/portafolio")
 //@PreAuthorize("denyAll()")
-public class ProtafolioController {
+public class PortafolioController {
 
     private final PortafolioService portafolioService;
 
-    public ProtafolioController(PortafolioService portafolioService) {
+    public PortafolioController(PortafolioService portafolioService) {
         this.portafolioService = portafolioService;
     }
 

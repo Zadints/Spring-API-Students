@@ -41,7 +41,10 @@ public class UserEntity {
     @Column(nullable = false)
     private String password;
 
-    @Column(length = 9, nullable = false)
+    @Column(name = "country_code", nullable = false)
+    private String countryCode;
+
+    @Column(length = 14, nullable = false)
     private String phone;
 
     @ManyToOne(

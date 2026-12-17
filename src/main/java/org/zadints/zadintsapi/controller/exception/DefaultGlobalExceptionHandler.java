@@ -1,4 +1,4 @@
-package org.zadints.zadintsapi.controller;
+package org.zadints.zadintsapi.controller.exception;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;

@@ -1,4 +1,4 @@
-package org.zadints.zadintsapi.dto.auth.request;
+package org.zadints.zadintsapi.dto.user.request;
 
 import jakarta.validation.constraints.NotBlank;
 

@@ -21,7 +21,7 @@ import java.util.UUID;
 public class ProjectEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private  UUID uuid;
+    private UUID uuid;
 
     @Column(length = 30, nullable = false, unique = true)
     private String name;
@@ -31,7 +31,7 @@ public class ProjectEntity {
     private ProjectStatus status;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 25)
     private ProjectType type;
 
     @Column(nullable = false, columnDefinition = "TEXT")

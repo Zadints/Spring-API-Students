@@ -2,6 +2,7 @@ package org.zadints.zadintsapi.dto.user.request;
 
 import jakarta.validation.constraints.*;
 import org.springframework.web.multipart.MultipartFile;
+import org.zadints.zadintsapi.validation.image.ValidImage;
 
 import java.time.LocalDate;
 
@@ -44,6 +45,7 @@ public record RegisterUserRequest(
         @Size(max = 100)
         String stateDescription,
 
+        @ValidImage
         MultipartFile perfilImage,
 
         @NotBlank(message = "La biografía es obligatoria")

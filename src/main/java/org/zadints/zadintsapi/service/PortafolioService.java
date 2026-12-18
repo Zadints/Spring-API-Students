@@ -2,6 +2,7 @@ package org.zadints.zadintsapi.service;
 
 import org.springframework.stereotype.Service;
 import org.zadints.zadintsapi.dto.project.request.CreateProjectRequest;
+import org.zadints.zadintsapi.dto.project.response.ProjectSummaryDtoResponse;
 import org.zadints.zadintsapi.exceptions.ProjectAnreadyExistException;
 import org.zadints.zadintsapi.exceptions.ProjectNotFoundException;
 import org.zadints.zadintsapi.repository.PortafolioRepository;
@@ -20,7 +21,7 @@ public class PortafolioService {
     }
 
 
-    public List<Project> getProjects(){
+    public List<ProjectSummaryDtoResponse> getProjects(){
 
         List<Project> projects = sqlitePortafolioRepository.getProjects();
         Map<String, List<String>>  stacks = sqlitePortafolioRepository.getStackProject();

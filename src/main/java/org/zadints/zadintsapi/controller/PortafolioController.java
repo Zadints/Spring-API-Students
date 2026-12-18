@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.zadints.zadintsapi.dto.project.request.CreateProjectRequest;
+import org.zadints.zadintsapi.dto.project.response.ProjectSummaryDtoResponse;
 import org.zadints.zadintsapi.service.PortafolioService;
 
 import java.util.List;
@@ -23,8 +24,8 @@ public class PortafolioController {
 
 
     @GetMapping("/projects")
-    public ResponseEntity<List<Project>> getProjects() {
-        List<Project> value = portafolioService.getProjects();
+    public ResponseEntity<List<ProjectSummaryDtoResponse>> getProjects() {
+        List<ProjectSummaryDtoResponse> value = portafolioService.getProjects();
         return ResponseEntity.ok(value);
     }
 
@@ -35,8 +36,7 @@ public class PortafolioController {
     }
 
     @GetMapping("/projects/{id}")
-    public ResponseEntity<Project> getUser(@PathVariable @UUID String id) {
-
+    public ResponseEntity<ProjectSummaryDtoResponse> getUser(@PathVariable @UUID String id) {
         return ResponseEntity.ok(portafolioService.getProject(id));
     }
 

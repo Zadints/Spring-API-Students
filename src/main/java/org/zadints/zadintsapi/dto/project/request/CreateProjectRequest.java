@@ -8,6 +8,8 @@ import org.zadints.zadintsapi.enums.ProjectType;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 public record CreateProjectRequest(
         @NotBlank(message = "El nombre es obligatorio")
@@ -42,11 +44,7 @@ public record CreateProjectRequest(
 
         @NotBlank(message = "El creador es obligatorio")
         @Size(max = 100)
-        String createById,
-
-        @NotNull(message = "La fecha de creación es obligatoria")
-        @PastOrPresent(message = "La fecha no puede ser futura")
-        LocalDate createAt,
+        UUID createById,
 
         @PositiveOrZero(message = "Los commits no pueden ser negativos")
         int commits,
@@ -55,7 +53,7 @@ public record CreateProjectRequest(
         List<@NotBlank @Size(max = 50) String> stack,
 
         @NotNull(message = "La lista de colaboradores es obligatoria")
-        List<@NotNull String> collaboratorListID
+        Set<@NotNull UUID> collaboratorListID
 
 ) {
 }

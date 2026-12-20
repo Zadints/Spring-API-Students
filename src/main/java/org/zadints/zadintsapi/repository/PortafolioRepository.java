@@ -1,19 +1,16 @@
 package org.zadints.zadintsapi.repository;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.zadints.zadintsapi.entity.project.ProjectEntity;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-public interface PortafolioRepository {
-    Map<String, List<String>> getStackProject();
-    Map<String,List<CollaboratorEntity>> getCollaborator();
-    List<Project> getProjects();
-    boolean isExistProject(String projectName, String repository);
-    Optional<Project> getProject(String uuid);
-    boolean isExistCollaborator(String name, String link);
-    void addCollaborator(CollaboratorEntity collaborator);
-    void addProject(Project project);
-    void addRelationProject(UUID project, UUID uuidCollaborators);
-    void addStackProject(UUID project, String stack);
+public interface PortafolioRepository extends JpaRepository<ProjectEntity, UUID> {
+    boolean existsByNameAndLinkRepository(
+            String name,
+            String linkRepository
+    );
 }

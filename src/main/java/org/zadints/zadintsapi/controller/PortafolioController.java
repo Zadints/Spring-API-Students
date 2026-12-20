@@ -6,26 +6,27 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.zadints.zadintsapi.dto.project.request.CreateProjectRequest;
+import org.zadints.zadintsapi.dto.project.response.ProjectSummaryDtoResponse;
 import org.zadints.zadintsapi.service.PortafolioService;
 
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/zadints/portafolio")
 //@PreAuthorize("denyAll()")
-public class ProtafolioController {
+public class PortafolioController {
 
     private final PortafolioService portafolioService;
 
-    public ProtafolioController(PortafolioService portafolioService) {
+    public PortafolioController(PortafolioService portafolioService) {
         this.portafolioService = portafolioService;
     }
 
 
     @GetMapping("/projects")
-    public ResponseEntity<List<Project>> getProjects() {
-        List<Project> value = portafolioService.getProjects();
-        return ResponseEntity.ok(value);
+    public ResponseEntity<Set<ProjectSummaryDtoResponse>> getProjects() {
+        return ResponseEntity.ok(portafolioService.getProjects());
     }
 
     @PostMapping("/projects")
@@ -35,8 +36,7 @@ public class ProtafolioController {
     }
 
     @GetMapping("/projects/{id}")
-    public ResponseEntity<Project> getUser(@PathVariable @UUID String id) {
-
+    public ResponseEntity<ProjectSummaryDtoResponse> getUser(@PathVariable @UUID UUID id) {
         return ResponseEntity.ok(portafolioService.getProject(id));
     }
 

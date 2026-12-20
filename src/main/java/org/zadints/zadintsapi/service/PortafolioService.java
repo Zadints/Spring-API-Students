@@ -1,105 +1,138 @@
 package org.zadints.zadintsapi.service;
 
+import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Service;
 import org.zadints.zadintsapi.dto.project.request.CreateProjectRequest;
+import org.zadints.zadintsapi.dto.project.response.ProjectSummaryDtoResponse;
+import org.zadints.zadintsapi.dto.user.response.UserSimpleDtoResponse;
+import org.zadints.zadintsapi.entity.account.UserEntity;
+import org.zadints.zadintsapi.entity.project.ProjectEntity;
 import org.zadints.zadintsapi.exceptions.ProjectAnreadyExistException;
 import org.zadints.zadintsapi.exceptions.ProjectNotFoundException;
+import org.zadints.zadintsapi.exceptions.UserNotFountException;
 import org.zadints.zadintsapi.repository.PortafolioRepository;
+import org.zadints.zadintsapi.repository.UserRepository;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 //@ActiveProfiles("test")
 public class PortafolioService {
 
 
-    private final PortafolioRepository sqlitePortafolioRepository;
+    private final PortafolioRepository dbPortafolioRepository;
+    private final UserRepository dbUserRepository;
 
-    public PortafolioService(PortafolioRepository sqlitePortafolioRepository) {
-        this.sqlitePortafolioRepository = sqlitePortafolioRepository;
+    public PortafolioService(PortafolioRepository sqlitePortafolioRepository, UserRepository dbUserRepository) {
+        this.dbPortafolioRepository = sqlitePortafolioRepository;
+        this.dbUserRepository = dbUserRepository;
     }
 
 
-    public List<Project> getProjects(){
+    public Set<ProjectSummaryDtoResponse> getProjects(){
 
-        List<Project> projects = sqlitePortafolioRepository.getProjects();
-        Map<String, List<String>>  stacks = sqlitePortafolioRepository.getStackProject();
-        Map<String, List<CollaboratorEntity>> collaborators = sqlitePortafolioRepository.getCollaborator();
+        List<ProjectEntity> projects = dbPortafolioRepository.findAll();
+        Set<ProjectSummaryDtoResponse> projectsDto = new HashSet<>();
+        for (ProjectEntity p: projects){
+
+            Set<UserSimpleDtoResponse> usersDto =
+                    p.getCollaborators().stream().map(
+                            u -> new UserSimpleDtoResponse(
+                                    u.getUuid(),
+                                    u.getUsername()
+                            )).collect(Collectors.toSet());
 
 
-        for (Project p : projects){
-            p.setStack(stacks.get(p.getUuid()));
-            p.setCollaboratorList(collaborators.get(p.getUuid()));
+            projectsDto.add(
+                    ProjectSummaryDtoResponse.builder()
+                            .uuid(p.getUuid())
+                            .name(p.getName())
+                            .status(p.getStatus())
+                            .type(p.getType())
+                            .problem(p.getProblem())
+                            .solution(p.getSolution())
+                            .result(p.getResult())
+                            .linkRepository(p.getLinkRepository())
+                            .linkImage(p.getLinkImage())
+                            .createBy(p.getCreateBy())
+                            .createAt(p.getCreateAt())
+                            .commits(p.getCommits())
+                            .technology(p.getTechnology())
+                            .collaborators(usersDto)
+                    .build());
         }
 
-        return projects;
+        return projectsDto;
     }
 
-    public Project getProject(String uuid){
-        Optional<Project> project= sqlitePortafolioRepository.getProject(uuid);
+    public ProjectSummaryDtoResponse getProject(UUID uuid){
+        Optional<ProjectEntity> project = dbPortafolioRepository.findById(uuid);
         if (project.isEmpty()) throw new ProjectNotFoundException("Project " + uuid + " no exist.");
-        return project.get();
+
+        ProjectEntity p = project.get();
+
+        Set<UserSimpleDtoResponse> usersDto =
+                p.getCollaborators().stream().map(
+                        u -> new UserSimpleDtoResponse(
+                                u.getUuid(),
+                                u.getUsername()
+                        )).collect(Collectors.toSet());
+
+        return ProjectSummaryDtoResponse.builder()
+                .uuid(p.getUuid())
+                .name(p.getName())
+                .status(p.getStatus())
+                .type(p.getType())
+                .problem(p.getProblem())
+                .solution(p.getSolution())
+                .result(p.getResult())
+                .linkRepository(p.getLinkRepository())
+                .linkImage(p.getLinkImage())
+                .createBy(p.getCreateBy())
+                .createAt(p.getCreateAt())
+                .commits(p.getCommits())
+                .technology(p.getTechnology())
+                .collaborators(usersDto)
+                .build();
     }
 
 
     public void createProject(CreateProjectRequest dto){
 
-        UUID uuidProject = addProject(dto);
-        addStackProject(uuidProject, dto.stack());
-        Set<UUID> uuidCollaborators = addCollaborator(dto.collaboratorList());
-        addRelationProjectCollaborator(uuidProject, uuidCollaborators);
-    }
-
-    private UUID addProject(CreateProjectRequest dto){
-
-        if (sqlitePortafolioRepository.isExistProject(dto.name(), dto.repository())){
+        if (dbPortafolioRepository.existsByNameAndLinkRepository(dto.name(), dto.linkRepository()))
             throw new ProjectAnreadyExistException("Project " + dto.name() + "already exist");
-        }
-        UUID uuid = UUID.randomUUID();
 
-        sqlitePortafolioRepository.addProject(new Project(
-                uuid, dto.name(), dto.status(), dto.type(), dto.problem(), dto.solution(),
-                dto.result(), dto.repository(), dto.image(), dto.create_by(), dto.createAt(), dto.commits()
-        ));
-        return uuid;
+        Optional<UserEntity> authorOptional = dbUserRepository.findById(dto.createById());
+
+        if (authorOptional.isEmpty())
+            throw new UserNotFountException("El usuario con uuid " + dto.createById() +" no existe");
+
+        Set<UserEntity> collaborators = findUsersCollaborators(dto.collaboratorListID());
+
+
+        dbPortafolioRepository.save(
+            ProjectEntity.builder()
+                    .name(dto.name())
+                    .status(dto.status())
+                    .type(dto.type())
+                    .problem(dto.problem())
+                    .solution(dto.solution())
+                    .result(dto.result())
+                    .linkRepository(dto.linkRepository())
+                    .linkImage(dto.linkImage())
+                    .createBy(authorOptional.get())
+                    .commits(dto.commits())
+                    .technology(dto.stack())
+                    .collaborators(collaborators)
+                    .build()
+        );
+
     }
 
-    private void addRelationProjectCollaborator(UUID project,Set<UUID> uuidCollaborators ){
-        for (UUID u: uuidCollaborators){
-            sqlitePortafolioRepository.addRelationProject(project, u);
-        }
-    }
-
-    public void addStackProject(UUID project, List<String> stack){
-        for (String s: stack){
-            sqlitePortafolioRepository.addStackProject(project, s);
-        }
-    }
-
-    /**
-     * Agregar colaborador automaticamente en la db cada
-     * que se mencione a uno en cualqueir request
-     *
-     * @return un Set<UUID>
-     */
-
-    private Set<UUID> addCollaborator(List<CollaboratorRequest> dto){
-
-        Set<UUID> uuidCollaborator = new HashSet<>();
-
-        for (CollaboratorRequest c: dto){
-            if (sqlitePortafolioRepository.isExistCollaborator(c.name(), c.link())) continue;
-            UUID uuid = UUID.randomUUID();
-
-            sqlitePortafolioRepository.addCollaborator(new CollaboratorEntity(
-                    uuid,
-                    c.name(),
-                    c.link(),
-                    c.description(),
-                    c.image()
-            ));
-            uuidCollaborator.add(uuid);
-        }
-        return uuidCollaborator;
+    private Set<UserEntity> findUsersCollaborators(Set<UUID> collaboratorsUuid ){
+        return new HashSet<>(
+                dbUserRepository.findAllById(collaboratorsUuid)
+        );
     }
 }

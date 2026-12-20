@@ -25,8 +25,10 @@ public class UserProfileEntity {
     @Column(name ="display_name", length = 20 ,nullable = false)
     private String displayName;
 
-    @Column(length = 100 ,nullable = false)
-    private String state;
+    @Column(name = "state_description",length = 100 ,nullable = false)
+    private String stateDescription;
+
+    //aqui la imagen del usuario
 
     @Column(nullable = false)
     private String biography;

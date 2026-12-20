@@ -6,9 +6,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.zadints.zadintsapi.entity.project.ProjectEntity;
 
 import java.time.OffsetDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @Setter
@@ -67,5 +65,5 @@ public class UserEntity {
     private UserProfileEntity profile;
 
     @ManyToMany(mappedBy = "collaborators")
-    private List<ProjectEntity> collaboratedProjects = new ArrayList<>();
+    private Set<ProjectEntity> collaboratedProjects = new HashSet<>();
 }

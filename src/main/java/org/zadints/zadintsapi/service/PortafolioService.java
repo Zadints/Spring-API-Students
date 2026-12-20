@@ -9,6 +9,7 @@ import org.zadints.zadintsapi.entity.account.UserEntity;
 import org.zadints.zadintsapi.entity.project.ProjectEntity;
 import org.zadints.zadintsapi.exceptions.ProjectAnreadyExistException;
 import org.zadints.zadintsapi.exceptions.ProjectNotFoundException;
+import org.zadints.zadintsapi.exceptions.UserNotFountException;
 import org.zadints.zadintsapi.repository.PortafolioRepository;
 import org.zadints.zadintsapi.repository.UserRepository;
 
@@ -105,7 +106,10 @@ public class PortafolioService {
         Optional<UserEntity> authorOptional = dbUserRepository.findById(dto.createById());
 
         if (authorOptional.isEmpty())
-            throw new
+            throw new UserNotFountException("El usuario con uuid " + dto.createById() +" no existe");
+
+        Set<UserEntity> collaborators = findUsersCollaborators(dto.collaboratorListID());
+
 
         dbPortafolioRepository.save(
             ProjectEntity.builder()
@@ -117,56 +121,18 @@ public class PortafolioService {
                     .result(dto.result())
                     .linkRepository(dto.linkRepository())
                     .linkImage(dto.linkImage())
-                    .createBy()
-                    .createAt()
-                    .commits()
-                    .technology()
-                    .collaborators()
+                    .createBy(authorOptional.get())
+                    .commits(dto.commits())
+                    .technology(dto.stack())
+                    .collaborators(collaborators)
                     .build()
         );
 
-
-        addStackProject(uuidProject, dtect = addProject(dto);o.stack());
-        Set<UUID> uuidCollaborators = addCollaborator(dto.collaboratorList());
-        addRelationProjectCollaborator(uuidProject, uuidCollaborators);
     }
 
-    private void addRelationProjectCollaborator(UUID project,Set<UUID> uuidCollaborators ){
-        for (UUID u: uuidCollaborators){
-            dbPortafolioRepository.addRelationProject(project, u);
-        }
-    }
-
-    public void addStackProject(UUID project, List<String> stack){
-        for (String s: stack){
-            dbPortafolioRepository.addStackProject(project, s);
-        }
-    }
-
-    /**
-     * Agregar colaborador automaticamente en la db cada
-     * que se mencione a uno en cualqueir request
-     *
-     * @return un Set<UUID>
-     */
-
-    private Set<UUID> addCollaborator(List<CollaboratorRequest> dto){
-
-        Set<UUID> uuidCollaborator = new HashSet<>();
-
-        for (CollaboratorRequest c: dto){
-            if (dbPortafolioRepository.isExistCollaborator(c.name(), c.link())) continue;
-            UUID uuid = UUID.randomUUID();
-
-            dbPortafolioRepository.addCollaborator(new CollaboratorEntity(
-                    uuid,
-                    c.name(),
-                    c.link(),
-                    c.description(),
-                    c.image()
-            ));
-            uuidCollaborator.add(uuid);
-        }
-        return uuidCollaborator;
+    private Set<UserEntity> findUsersCollaborators(Set<UUID> collaboratorsUuid ){
+        return new HashSet<>(
+                dbUserRepository.findAllById(collaboratorsUuid)
+        );
     }
 }

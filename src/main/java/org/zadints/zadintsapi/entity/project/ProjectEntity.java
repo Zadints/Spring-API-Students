@@ -8,9 +8,8 @@ import org.zadints.zadintsapi.enums.ProjectStatus;
 import org.zadints.zadintsapi.enums.ProjectType;
 
 import java.time.OffsetDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -80,5 +79,5 @@ public class ProjectEntity {
                     columnNames = {"project_id", "user_id"}
             )
     )
-    private List<UserEntity> collaborators = new ArrayList<>();
+    private Set<UserEntity> collaborators = new HashSet<>();
 }

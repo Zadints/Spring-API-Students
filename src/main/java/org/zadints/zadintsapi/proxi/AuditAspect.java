@@ -3,7 +3,8 @@ package org.zadints.zadintsapi.proxi;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
-import org.zadints.zadintsapi.model.entitie.Audit;
+import org.zadints.zadintsapi.entity.audit.AuditEntity;
+import org.zadints.zadintsapi.enums.AuditType;
 import org.zadints.zadintsapi.repository.AuditRepository;
 
 @Aspect
@@ -29,7 +30,12 @@ public class AuditAspect {
 
     @AfterReturning("serviceMethods()")
     public void auditSuccess(JoinPoint jp) {
-        sqlAuditRepository.addLogs(new Audit("Agregó un nuevo proyecto de github a su repositorio"));
+        sqlAuditRepository.save(AuditEntity.builder()
+                .message("Agregó un nuevo proyecto de github a su repositorio")
+                .type(AuditType.ADDED_PROJECT)
+                .author(null)
+                .build()
+        );
     }
     //Ojito papus puedo obtener usuario desde Spring Security
 

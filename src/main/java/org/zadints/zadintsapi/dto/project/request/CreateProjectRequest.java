@@ -8,6 +8,7 @@ import org.zadints.zadintsapi.enums.ProjectType;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 public record CreateProjectRequest(
         @NotBlank(message = "El nombre es obligatorio")
@@ -42,7 +43,7 @@ public record CreateProjectRequest(
 
         @NotBlank(message = "El creador es obligatorio")
         @Size(max = 100)
-        String createById,
+        UUID createById,
 
         @NotNull(message = "La fecha de creación es obligatoria")
         @PastOrPresent(message = "La fecha no puede ser futura")

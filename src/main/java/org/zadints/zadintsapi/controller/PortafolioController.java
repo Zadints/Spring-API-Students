@@ -10,6 +10,7 @@ import org.zadints.zadintsapi.dto.project.response.ProjectSummaryDtoResponse;
 import org.zadints.zadintsapi.service.PortafolioService;
 
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/zadints/portafolio")
@@ -24,9 +25,8 @@ public class PortafolioController {
 
 
     @GetMapping("/projects")
-    public ResponseEntity<List<ProjectSummaryDtoResponse>> getProjects() {
-        List<ProjectSummaryDtoResponse> value = portafolioService.getProjects();
-        return ResponseEntity.ok(value);
+    public ResponseEntity<Set<ProjectSummaryDtoResponse>> getProjects() {
+        return ResponseEntity.ok(portafolioService.getProjects());
     }
 
     @PostMapping("/projects")
@@ -36,7 +36,7 @@ public class PortafolioController {
     }
 
     @GetMapping("/projects/{id}")
-    public ResponseEntity<ProjectSummaryDtoResponse> getUser(@PathVariable @UUID String id) {
+    public ResponseEntity<ProjectSummaryDtoResponse> getUser(@PathVariable @UUID UUID id) {
         return ResponseEntity.ok(portafolioService.getProject(id));
     }
 

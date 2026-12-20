@@ -66,7 +66,7 @@ public class ProjectEntity {
     )
     @Builder.Default
     @Column(nullable = false)
-    private List<String> technology;
+    private List<String> technology = new ArrayList<>();;
 
     @Builder.Default
     @ManyToMany(fetch = FetchType.LAZY)

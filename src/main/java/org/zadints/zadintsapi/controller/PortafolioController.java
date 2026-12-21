@@ -1,7 +1,6 @@
 package org.zadints.zadintsapi.controller;
 
 import jakarta.validation.Valid;
-import org.hibernate.validator.constraints.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +10,7 @@ import org.zadints.zadintsapi.service.PortafolioService;
 
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/zadints/portafolio")
@@ -36,8 +36,8 @@ public class PortafolioController {
     }
 
     @GetMapping("/projects/{id}")
-    public ResponseEntity<ProjectSummaryDtoResponse> getUser(@PathVariable @UUID UUID id) {
-        return ResponseEntity.ok(portafolioService.getProject(id));
+    public ResponseEntity<ProjectSummaryDtoResponse> getUser(@PathVariable UUID uid) {
+        return ResponseEntity.ok(portafolioService.getProject(uid));
     }
 
 }

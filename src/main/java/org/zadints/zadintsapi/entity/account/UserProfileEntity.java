@@ -19,7 +19,7 @@ public class UserProfileEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
-    @Column(name = "bird_date", nullable = false)
+    @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 
     @Column(name ="display_name", length = 20 ,nullable = false)

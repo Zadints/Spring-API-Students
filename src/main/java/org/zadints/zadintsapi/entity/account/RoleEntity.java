@@ -11,6 +11,7 @@ import java.time.OffsetDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Builder
 @Table(name = "role_entity")
 public class RoleEntity {
     @Id

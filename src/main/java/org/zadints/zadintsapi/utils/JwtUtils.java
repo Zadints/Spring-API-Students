@@ -37,7 +37,7 @@ public class JwtUtils {
             privateKey = privateConverterKey.convert(privateKeyResource, RSAPrivateKey.class);
 
             ConverterKey<RSAPublicKey> publicConverterKey = new ConverterKey<>();
-            publicKey = publicConverterKey.convert(privateKeyResource, RSAPublicKey.class);
+            publicKey = publicConverterKey.convert(publicKeyResource, RSAPublicKey.class);
         }catch (Exception e){
             throw new JWTCreationException("Error al convertir keys", e);
         }

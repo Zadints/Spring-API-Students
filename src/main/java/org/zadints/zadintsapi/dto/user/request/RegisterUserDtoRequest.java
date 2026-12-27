@@ -6,7 +6,7 @@ import org.zadints.zadintsapi.validation.image.ValidImage;
 
 import java.time.LocalDate;
 
-public record RegisterUserRequest(
+public record RegisterUserDtoRequest(
 
         @NotBlank(message = "La contraseña debe existir")
         @Size(min = 3, max = 40)

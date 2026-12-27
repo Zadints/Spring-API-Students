@@ -64,6 +64,7 @@ public class UserEntity {
     )
     private UserProfileEntity profile;
 
+    @Builder.Default
     @ManyToMany(mappedBy = "collaborators")
     private Set<ProjectEntity> collaboratedProjects = new HashSet<>();
 }

@@ -2,6 +2,7 @@ package org.zadints.zadintsapi.entity.account;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 import org.zadints.zadintsapi.enums.Permission;
 
 import java.time.OffsetDateTime;
@@ -11,6 +12,7 @@ import java.time.OffsetDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Builder
 @Table(name = "role_entity")
 public class RoleEntity {
     @Id
@@ -27,9 +29,11 @@ public class RoleEntity {
     @Column(length = 60, nullable = false)
     private Permission permission = Permission.VIEW;
 
+    @CreationTimestamp
     @Column(name = "create_at", nullable = false)
     private OffsetDateTime createAt;
 
+    @CreationTimestamp
     @Column(name = "update_at", nullable = false)
     private OffsetDateTime updateAt;
 }

@@ -47,7 +47,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         return http
-                //.csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable())
                 .httpBasic(withDefaults())
                 .formLogin(form -> form.disable())
                 .sessionManagement(session ->
@@ -59,6 +59,7 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
                         .requestMatchers(HttpMethod.POST, "/portafolio/**").permitAll()
+                        .requestMatchers( "/zadints/auth/**").permitAll()
                         .requestMatchers("/api/privada").authenticated()
                         .requestMatchers(HttpMethod.GET, "/projects/{id}").permitAll()
                         .requestMatchers(HttpMethod.DELETE, "/api/users").permitAll()

@@ -1,6 +1,7 @@
 package org.zadints.zadintsapi.controller;
 
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -16,10 +17,10 @@ import org.zadints.zadintsapi.service.UserDetailServiceImpl;
 @Controller
 @RequestMapping("/zadints/auth")
 public class AuthController {
+    @Autowired
+    private UserDetailServiceImpl userDetailService;
 
-    UserDetailServiceImpl userDetailService;
-
-    @PostMapping(value = "/register", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PostMapping("/log-in")
     public ResponseEntity<AuthResponse> login(@RequestBody @Valid LoginUserDtoRequest userRequest){
         return new ResponseEntity<>(userDetailService.loginUser(userRequest), HttpStatus.OK);
 

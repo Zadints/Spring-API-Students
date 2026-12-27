@@ -63,7 +63,7 @@ public class UserDetailServiceImpl implements UserDetailsService {
         Authentication authentication = this.autenticated(username, password);
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String accessToken = jwtUtils.createToke(authentication);
-        return new AuthResponse(username, "user loged successfuly", accessToken, true)
+        return new AuthResponse(username, "user loged successfuly", accessToken, true);
     }
 
     public Authentication autenticated(String username, String password){
@@ -72,9 +72,17 @@ public class UserDetailServiceImpl implements UserDetailsService {
         if (userDetails == null)
             throw new BadCredentialsException("Invalid username or password");
 
+        System.out.println(
+                password + " | "+ userDetails.getPassword() +
+                "Password match: " +
+                        passwordEncoder.matches(password, userDetails.getPassword())
+        );
+
         if (!passwordEncoder.matches(password, userDetails.getPassword())){
-            throw new BadCredentialsException("Invalid password")
+            throw new BadCredentialsException("Invalid password");
         }
+
+
 
         return new UsernamePasswordAuthenticationToken(username, userDetails.getPassword(), userDetails.getAuthorities());
     }

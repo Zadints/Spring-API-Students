@@ -3,6 +3,7 @@ package org.zadints.zadintsapi.controller;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.zadints.zadintsapi.dto.project.request.CreateProjectRequest;
 import org.zadints.zadintsapi.dto.project.response.ProjectSummaryDtoResponse;
@@ -25,6 +26,7 @@ public class PortafolioController {
 
 
     @GetMapping("/projects")
+    @PreAuthorize("hasAuthority('ALL')")
     public ResponseEntity<Set<ProjectSummaryDtoResponse>> getProjects() {
         return ResponseEntity.ok(portafolioService.getProjects());
     }

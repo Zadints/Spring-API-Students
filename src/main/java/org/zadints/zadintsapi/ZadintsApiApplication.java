@@ -12,6 +12,7 @@ import org.zadints.zadintsapi.entity.account.RoleEntity;
 import org.zadints.zadintsapi.entity.account.UserEntity;
 import org.zadints.zadintsapi.entity.account.UserProfileEntity;
 import org.zadints.zadintsapi.enums.Permission;
+import org.zadints.zadintsapi.repository.RoleRepository;
 import org.zadints.zadintsapi.repository.UserRepository;
 
 import java.nio.file.Files;
@@ -30,10 +31,10 @@ public class ZadintsApiApplication {
 
 
 	}
-
+/*
 
 	@Bean
-	CommandLineRunner init(UserRepository userRepository, PasswordEncoder passwordEncoder){
+	CommandLineRunner init(UserRepository userRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder){
 		return args ->{
 			RoleEntity devRole = RoleEntity.builder()
 					.name("ADMIN")
@@ -53,8 +54,10 @@ public class ZadintsApiApplication {
 					.role(devRole)
 					.build();
 
-			
+			roleRepository.save(devRole);
+			userRepository.save(owner);
+
 		};
 
-	}
+	}*/
 }
